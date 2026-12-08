@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A website containing all of the (public) projects I'm working on.">
+    <title>Astel's Lab</title>
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <header id="top">
+      <h1>Astel's Lab</h1>
+      <p>some things i'm making.</p>
+      <nav aria-label="Main navigation">
+        <a href="#projects">projects</a>
+        <a href="#about">about me</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hello">
+        <p>Hello!!! This is just a website where I keep all of the projects and experments I work on.</p>
+        <p>I mainly have coding projects here, but I may add other projects, such as UTAU voicebanks. Keep on the lookout!</p>
+      </div>
+
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">things i'm working on</h2>
+
+        <article>
+          <h3><a href="moresampler2.html">moresampler2</a></h3>
+          <p>A semi-remake of the classic moresampler resampler, written with C and a focus on cross platform support.</p>
+          <p class="note">Very much a WIP, more features are in progress but I can't promise a timeline.</p>
+        </article>
+
+        <article>
+          <h3><a href="coreripper.html">CoreRipper</a></h3>
+          <p>An UTAU resampler that uses a GPU for rendering (without using AI as the engine).</p>
+          <p class="note">Currently built for Linux. Private beta only (for now).</p>
+        </article>
+
+        <article>
+          <h3><a href="openutaubot.html">OpenUtau Bot</a></h3>
+          <p>A Discord Bot that is designed to help you.</p>
+        </article>
+
+        <article>
+          <h3><a href="treble.html">Treble</a></h3>
+          <p>A physically based tract shaping tool inspired by The Pink Trombone</p>
+          <p class="note">Currently just a private tech demo, download isn't available for the time being</p>
+        </article>
+
+      </section>
+
+      <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">why do you want to know about me, i'm not interesting 😭</h2>
+        <p>I really like vocal synth softwares, if you couldn't tell. I know Python, C, and recently C#.</p>
+        <p aria-setsize="4";>test</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>thanks for stopping by. &nbsp; <a href="#top">back to top</a></p>
+    </footer>
+    <script>
+      const articles = document.querySelectorAll('article');
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        articles.forEach((a, i) => {
+          a.style.transitionDelay = (i * 0.08) + 's';
+          observer.observe(a);
+        });
+      } else {
+        articles.forEach(a => a.classList.add('visible'));
+      }
+    </script>
+  </body>
+</html>

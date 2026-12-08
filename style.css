@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light;
+  background: #faf8f4;
+  color: #302c2b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+body {
+  max-width: 720px;
+  margin: 54px auto;
+  padding: 0 24px;
+  border-top: 5px solid #a52b2b;
+}
+
+a { color: #a12626; text-underline-offset: 3px; }
+a:hover { color: #681818; }
+a:focus-visible { outline: 2px solid #a12626; outline-offset: 5px; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { margin: 25px 0 8px; color: #a12626; font-size: 2.5rem; }
+h2 { margin: 0 0 20px; font-size: 1.5rem; }
+h3 { margin: 0 0 8px; color: #a12626; font-size: 1.2rem; }
+p { margin: 0 0 16px; }
+header > p { color: #655c58; }
+nav { margin: 20px 0 32px; font-size: 0.95rem; }
+nav a + a { margin-left: 20px; }
+section { margin: 34px 0; scroll-margin-top: 24px; }
+.hello {
+  padding: 17px 20px;
+  background: #f3e8e3;
+  border-left: 3px solid #a52b2b;
+}
+.hello p:last-child { margin-bottom: 0; }
+article { margin: 24px 0; padding-bottom: 20px; border-bottom: 1px solid #d9cec6; }
+article p { margin-bottom: 8px; }
+.note { color: #655c58; font-size: 0.88rem; }
+h3 a { color: inherit; text-decoration: underline; }
+h3::after {content: " >";}
+.back { font-size: 0.9rem; }
+
+/* Scroll-in animation: only hidden when JS is running, so the page still works without it */
+.js article {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.js article.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js article { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+html { scroll-behavior: smooth; }
+footer { margin-top: 42px; padding-top: 16px; border-top: 1px solid #d9cec6; font-size: 0.85rem; color: #655c58; }
+
+@media (max-width: 480px) {
+  body { margin: 24px auto; padding: 0 20px; }
+  h1 { font-size: 2rem; }
+}
+
+.site-name { margin: 20px 0 0; font-size: 0.95rem; }
+.site-name a { text-decoration: none; }
+.site-name a:hover { text-decoration: underline; }
