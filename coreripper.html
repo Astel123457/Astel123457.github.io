@@ -12,6 +12,7 @@
       <p class="site-name"><a href="index.html">Astel's Lab</a></p>
       <h1>CoreRipper</h1>
       <p>A UTAU resampler that works with pieces of the original waveform, rendering on the CPU or an OpenCL GPU.</p>
+      <h2>THIS PAGE IS UNDER CONSTUCTION; PAGE CONTENTS MAY CHANGE</h2>
       <nav aria-label="Main navigation">
         <a href="index.html#projects">&larr; all projects</a>
         <a href="index.html#about">about me</a>
@@ -22,12 +23,12 @@
     <main>
       <section>
         <h2>about</h2>
-        <p>More details about CoreRipper go here.</p>
+        <p>CoreRipper is a brain child of mine, basically I asked the idea, what if instead of relying on the CPU to process every sample one by one, we process as much as we can at once. This is the same idea that one would have when training or inferencing with an AI, since in practice, the operations are somewhat similar. Instead of processing every neuron one by one, we process the whole neuron array in a backwards pass. However CoreRipper doesn't use AI, instead of neurons, it's chunks of a wavform that are processed via a shader in one call, processing the requested note in about 5ms, compaired to a normal CPU resampler, which takes about 100-200 ms (this depends on the resampler, from what I can tell there are some that can render faster, but not as fast as CoreRipper can).</p>
       </section>
 
       <section id="download">
         <h2>download</h2>
-        <p>You can download items from this project <a href="comingsoon.html">here</a>.</p>
+        <p>Currently you cannot download this program, however if you do use linux, I can provide a beta build for you to test. Sorry Windows users.</p>
       </section>
     </main>
 
