@@ -4,14 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="placeholder text">
-    <title>placeholder · Astel's Lab</title>
+    <title>Treble · Astel's Lab</title>
     <link rel="stylesheet" href="style.css">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
   </head>
   <body>
     <header id="top">
       <p class="site-name"><a href="index.html">Astel's Lab</a></p>
-      <h1>placeholder text</h1>
-      <p>placeholder text</p>
+      <h1>Treble</h1>
+      <p>A physics fluid simulation that generates a realistic* singing voice.</p>
       <nav aria-label="Main navigation">
         <a href="index.html#projects">&larr; all projects</a>
         <a href="index.html#about">about me</a>
@@ -22,12 +23,23 @@
     <main>
       <section>
         <h2>about</h2>
-        <p>lorem ipsum</p>
+        <p>I was in the process of developing <a href="moresampler2.html">moresampler2</a> when a friend of mine mentioned something called a Non-Linear Source-Filter. I was joking around and said something along the lines of "what if i make serioussampler with the non linear source filter you showed me" and the idea for Treble was born. However, we ran into a small problem, the problem being, it's very hard to estimate vocal shapes from just the audio alone.</p>
+        <p>Now I'll bore you with some details, the filter was based on <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2811547/">this paper</a> by Ingo R. Titze (2008). In a short summary, the paper is about how source-filters (such as WORLD) have a flaw in how they process vocals. They assume that the Filter (the vocal tract) does not have an effect on the Source (the airflow pulse that the glottis produces) when in reality (and physics), they do. Another thing that a source-filter assumes, is that the relationship between the source and filter is linear. This causes a few problems however, since it's not quite that simple. When a linear source filter synthesizer (such as WORLD) does a simple modification, such as shifting the pitch, it will change the frequency of the source without really changing anything about the filter. This method is great at perserving the vowel, but sacrifices how the vowel itself will actually change based on the source. As pitch rises and falls, harmonics will interact with the reasonant freqeuncies of the vocal tract, which then directly acts on the source pulse's airflow resulting in a change in timber and the glottal airflow. Linear source-filters, such as WORLD, do not account for this interaction, and can give a slightly "uncanny" sound to the voice, notably with large pitch modifications, since that's not exactly how a voice would react if you were hearing someone sing right next to you. Generally this simplification isn't actually bad, and can produce amazing results with very little computation cost, and in many ways is generally a perferred way of manipulating the voice. It's also not directly impossible for WORLD to model these interactions, however, WORLD is not specifically designed to display these interactions, requiring them to be present in the source audio for them to appear.</p>
+        <p>With this in mind, I decided to try making a basic synthesizer based on the math present in the paper and... it didn't work out very well, generally I would get good quality vowels, but that's where the good of it stopped... consonants hardly ever came out correctly, and when I tried analysing input speech to try and reproduce it as best as I could, I ran into a bunch of instabilities that caused me to kind of give up on this project. But then I had an idea.</p>
+        <p>What if instead of trying to reproduce the input audio, we instead leaned into the fact the synthesizer could produce vocals <em>without</em> an audio input. Thus, we have this basic demo.</p>
+        <iframe
+          style="width: 100%; aspect-ratio: 16 / 9; border: 0; display: block;"
+          src="https://www.youtube.com/embed/luQds7cncCM"
+          title="Treble Demo"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
       </section>
 
       <section id="download">
         <h2>download</h2>
-        <p>You can download items from this project <a href="comingsoon.html">here</a>.</p>
+        <p>Currently there is no download, sorry!</p>
       </section>
     </main>
 
